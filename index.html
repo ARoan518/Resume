@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Adam Roan — MBA | Clinical Research | Business Strategy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0c0f;
+      --surface: #111418;
+      --border: #1e2329;
+      --accent: #c8a97e;
+      --accent-dim: #8a6e50;
+      --text: #e8e2d9;
+      --text-muted: #7a7672;
+      --text-faint: #3a3835;
+      --green: #4a9e7a;
+      --white: #f5f0eb;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE TEXTURE ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4;
+    }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 6rem 4rem 6rem 6rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-eyebrow {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.2s forwards;
+    }
+
+    .hero-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.5rem, 6vw, 6rem);
+      font-weight: 300;
+      line-height: 1.0;
+      color: var(--white);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.4s forwards;
+    }
+
+    .hero-name em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-tagline {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 300;
+      color: var(--text-muted);
+      max-width: 420px;
+      line-height: 1.8;
+      margin-bottom: 3rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.6s forwards;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.8s forwards;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.75rem;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 1px solid;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--bg);
+    }
+    .btn-primary:hover {
+      background: transparent;
+      color: var(--accent);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--text-muted);
+    }
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .hero-right {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-graphic {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, transparent 60%, rgba(200,169,126,0.04) 100%);
+    }
+
+    /* Large decorative initials */
+    .hero-initials {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(12rem, 20vw, 22rem);
+      font-weight: 300;
+      color: transparent;
+      -webkit-text-stroke: 1px var(--text-faint);
+      line-height: 1;
+      user-select: none;
+      opacity: 0;
+      animation: fadeIn 1.2s ease 0.6s forwards;
+      letter-spacing: -0.05em;
+    }
+
+    /* Vertical line separator */
+    #hero::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 10%;
+      bottom: 10%;
+      width: 1px;
+      background: linear-gradient(to bottom, transparent, var(--border), transparent);
+      z-index: 3;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 4rem;
+      background: rgba(10,12,15,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.3s;
+    }
+
+    nav.scrolled { border-bottom-color: var(--border); }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 400;
+      color: var(--white);
+      text-decoration: none;
+      letter-spacing: 0.05em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* ── SECTIONS ── */
+    section {
+      position: relative;
+      z-index: 2;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 3rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      gap: 1.5rem;
+      margin-bottom: 4rem;
+    }
+
+    .section-number {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--accent);
+      letter-spacing: 0.15em;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 300;
+      color: var(--white);
+    }
+
+    .section-line {
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ── ABOUT ── */
+    #about {
+      padding: 8rem 0;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .about-text p {
+      color: var(--text-muted);
+      line-height: 1.9;
+      margin-bottom: 1.5rem;
+      font-size: 0.95rem;
+    }
+
+    .about-text p strong {
+      color: var(--text);
+      font-weight: 400;
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .stat-card {
+      border: 1px solid var(--border);
+      padding: 1.75rem;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s;
+    }
+    .stat-card:hover { border-color: var(--accent-dim); }
+
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px; height: 100%;
+      background: var(--accent);
+      transform: scaleY(0);
+      transform-origin: bottom;
+      transition: transform 0.3s ease;
+    }
+    .stat-card:hover::before { transform: scaleY(1); }
+
+    .stat-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.8rem;
+      font-weight: 300;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    /* ── EXPERIENCE ── */
+    #experience {
+      padding: 6rem 0;
+      background: var(--surface);
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 2rem;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.5rem;
+      bottom: 0;
+      width: 1px;
+      background: var(--border);
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-bottom: 4rem;
+      padding-left: 3rem;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .timeline-item.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -0.3rem;
+      top: 0.45rem;
+      width: 0.6rem;
+      height: 0.6rem;
+      background: var(--accent);
+      border-radius: 50%;
+    }
+
+    .timeline-item:last-child { padding-bottom: 0; }
+
+    .timeline-meta {
+      display: flex;
+      align-items: baseline;
+      gap: 1rem;
+      margin-bottom: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .timeline-date {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+    }
+
+    .timeline-company {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--text-faint);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .timeline-role {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 400;
+      color: var(--white);
+      margin-bottom: 1rem;
+    }
+
+    .timeline-desc {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      line-height: 1.85;
+      max-width: 700px;
+    }
+
+    .timeline-tags {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+
+    .tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-dim);
+      border: 1px solid var(--text-faint);
+      padding: 0.2rem 0.6rem;
+    }
+
+    /* ── EDUCATION ── */
+    #education {
+      padding: 6rem 0;
+    }
+
+    .edu-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .edu-card {
+      border: 1px solid var(--border);
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s;
+    }
+    .edu-card:hover { border-color: var(--accent-dim); }
+
+    .edu-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; right: 0;
+      width: 60px; height: 60px;
+      background: radial-gradient(circle at 100% 100%, rgba(200,169,126,0.08), transparent 70%);
+    }
+
+    .edu-degree {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+
+    .edu-school {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    .edu-year {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--text-muted);
+    }
+
+    /* ── SKILLS ── */
+    #skills {
+      padding: 6rem 0;
+      background: var(--surface);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    .skill-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.2rem 1.5rem;
+      border: 1px solid var(--border);
+      transition: all 0.25s ease;
+      cursor: default;
+    }
+    .skill-item:hover {
+      border-color: var(--accent-dim);
+      background: rgba(200,169,126,0.03);
+      transform: translateX(4px);
+    }
+
+    .skill-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .skill-name {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* ── CONTACT ── */
+    #contact {
+      padding: 8rem 0;
+    }
+
+    .contact-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .contact-text h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.4rem;
+      font-weight: 300;
+      color: var(--white);
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-text p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      line-height: 1.8;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      padding: 1.25rem 1.5rem;
+      border: 1px solid var(--border);
+      text-decoration: none;
+      transition: all 0.25s ease;
+      group: true;
+    }
+    .contact-link:hover {
+      border-color: var(--accent-dim);
+      transform: translateX(6px);
+    }
+
+    .contact-link-icon {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      text-transform: uppercase;
+      min-width: 50px;
+    }
+
+    .contact-link-value {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .footer-left {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.08em;
+      color: var(--text-faint);
+    }
+
+    .footer-right {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.08em;
+      color: var(--text-faint);
+    }
+
+    .footer-right a {
+      color: var(--accent-dim);
+      text-decoration: none;
+    }
+    .footer-right a:hover { color: var(--accent); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 1.25rem 2rem; }
+      .nav-links { display: none; }
+
+      #hero { grid-template-columns: 1fr; min-height: auto; padding-top: 6rem; }
+      #hero::after { display: none; }
+      .hero-left { padding: 4rem 2rem; }
+      .hero-right { display: none; }
+
+      .container { padding: 0 2rem; }
+      .about-grid, .edu-grid, .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .about-stats { grid-template-columns: 1fr 1fr; }
+      .skills-grid { grid-template-columns: 1fr 1fr; }
+      footer { padding: 1.5rem 2rem; flex-direction: column; gap: 0.5rem; text-align: center; }
+    }
+
+    @media (max-width: 500px) {
+      .skills-grid { grid-template-columns: 1fr; }
+      .about-stats { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <a href="#hero" class="nav-logo">Adam Roan</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-left">
+      <p class="hero-eyebrow">MBA · Clinical Research · Business Strategy</p>
+      <h1 class="hero-name">Adam<br><em>Roan</em></h1>
+      <p class="hero-tagline">Emerging business professional with multidisciplinary experience across healthcare and manufacturing — bridging scientific rigor with strategic thinking to drive organizational growth.</p>
+      <div class="hero-cta">
+        <a href="#experience" class="btn btn-primary">View Experience</a>
+        <a href="#contact" class="btn btn-ghost">Get In Touch</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-graphic"></div>
+      <div class="hero-initials">AR</div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-number">01</span>
+        <h2 class="section-title">About</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>I'm an <strong>MBA candidate at The Ohio State University</strong> with deep roots in clinical research and laboratory science. My career spans oncology clinical trials, cancer research, quality assurance, and manufacturing operations — giving me a uniquely cross-functional perspective on how organizations work.</p>
+          <p>At The James Comprehensive Cancer Center, I support Phase 1 Oncology clinical trials, ensuring regulatory compliance and growing the research portfolio. Prior to that, I led cancer research initiatives at Nationwide Children's Hospital, championing studies on underrepresented tumor types.</p>
+          <p>I thrive at the intersection of <strong>science, process, and strategy</strong> — and I'm seeking a dynamic team where I can apply that perspective to help drive meaningful growth.</p>
+        </div>
+        <div class="about-stats">
+          <div class="stat-card">
+            <div class="stat-number">6+</div>
+            <div class="stat-label">Years of Industry Experience</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">4</div>
+            <div class="stat-label">Industries Navigated</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">MBA</div>
+            <div class="stat-label">Ohio State University</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">B.S.</div>
+            <div class="stat-label">Forensic Biology, Ashland University</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-number">02</span>
+        <h2 class="section-title">Experience</h2>
+        <div class="section-line"></div>
+      </div>
+
+      <div class="timeline">
+
+        <div class="timeline-item">
+          <div class="timeline-meta">
+            <span class="timeline-date">Mar 2023 — Present</span>
+            <span class="timeline-company">The Ohio State University</span>
+          </div>
+          <div class="timeline-role">Clinical Research Coordinator</div>
+          <p class="timeline-desc">Facilitated compliance with federal regulations by collaborating with Principal Investigators and administrative bodies, ensuring seamless clinical research operations. Supported efforts to grow The James Comprehensive Cancer Phase 1 Oncology clinical trial group. Organize and coordinate participant tests and procedures, and maintain study timelines to ensure project milestones remain on schedule.</p>
+          <div class="timeline-tags">
+            <span class="tag">Oncology</span>
+            <span class="tag">Clinical Trials</span>
+            <span class="tag">Regulatory Compliance</span>
+            <span class="tag">Project Management</span>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-meta">
+            <span class="timeline-date">Feb 2020 — Mar 2023</span>
+            <span class="timeline-company">Nationwide Children's Hospital</span>
+          </div>
+          <div class="timeline-role">Laboratory Technical Specialist</div>
+          <p class="timeline-desc">Developed and implemented training programs for laboratory personnel, ensuring consistency in specimen tracking. Led implementation of new cancer research projects emphasizing underrepresented tumor types, positioning initiatives for funding and collaboration. Spearheaded the Molecular Characterization Initiative integration and collaborated with lab staff to streamline processes and promote continuous improvement.</p>
+          <div class="timeline-tags">
+            <span class="tag">Cancer Research</span>
+            <span class="tag">Training & Development</span>
+            <span class="tag">Process Improvement</span>
+            <span class="tag">Molecular Biology</span>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-meta">
+            <span class="timeline-date">Mar 2019 — Aug 2019</span>
+            <span class="timeline-company">Sherwin-Williams</span>
+          </div>
+          <div class="timeline-role">Quality Assurance Technician</div>
+          <p class="timeline-desc">Conducted comprehensive product quality checks during production to ensure adherence to established standards. Served as quality leader on shift, overseeing QC processes and partnering with factory chemists to analyze test results and address product complaints. Conducted thorough Root Cause Analysis investigations to resolve issues proactively.</p>
+          <div class="timeline-tags">
+            <span class="tag">Quality Control</span>
+            <span class="tag">Root Cause Analysis</span>
+            <span class="tag">Manufacturing</span>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-meta">
+            <span class="timeline-date">Aug 2018 — Mar 2019</span>
+            <span class="timeline-company">Coca-Cola Bottling Company Consolidated</span>
+          </div>
+          <div class="timeline-role">Blender Technician</div>
+          <p class="timeline-desc">Oversaw blending of large product batches according to precise recipes and schedules to ensure consistency and quality. Conducted rigorous quality control checks on all inputs, implemented and maintained sanitation standards, and engaged in continuous communication with coworkers to optimize plant efficiency and ensure seamless operations.</p>
+          <div class="timeline-tags">
+            <span class="tag">Operations</span>
+            <span class="tag">Quality Assurance</span>
+            <span class="tag">Sanitation Standards</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-number">03</span>
+        <h2 class="section-title">Education</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="edu-grid">
+        <div class="edu-card">
+          <div class="edu-school">The Ohio State University</div>
+          <div class="edu-degree">Master of Business Administration</div>
+          <div class="edu-year">2023 – 2026</div>
+        </div>
+        <div class="edu-card">
+          <div class="edu-school">Ashland University</div>
+          <div class="edu-degree">B.S. in Forensic Biology</div>
+          <div class="edu-year">2014 – 2018</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-number">04</span>
+        <h2 class="section-title">Skills</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-item"><div class="skill-dot"></div><span class="skill-name">Project Management</span></div>
+        <div class="skill-item"><div class="skill-dot"></div><span class="skill-name">Data Analysis</span></div>
+        <div class="skill-item"><div class="skill-dot"></div><span class="skill-name">Quality Control</span></div>
+        <div class="skill-item"><div class="skill-dot"></div><span class="skill-name">Process Improvement</span></div>
+        <div class="skill-item"><div class="skill-dot"></div><span class="skill-name">Strategic Communication</span></div>
+        <div class="skill-item"><div class="skill-dot"></div><span class="skill-name">Oncology Research</span></div>
+        <div class="skill-item"><div class="skill-dot"></div><span class="skill-name">Clinical Trial Coordination</span></div>
+        <div class="skill-item"><div class="skill-dot"></div><span class="skill-name">Regulatory Compliance</span></div>
+        <div class="skill-item"><div class="skill-dot"></div><span class="skill-name">Training & Development</span></div>
+        <div class="skill-item"><div class="skill-dot"></div><span class="skill-name">Root Cause Analysis</span></div>
+        <div class="skill-item"><div class="skill-dot"></div><span class="skill-name">Cross-functional Collaboration</span></div>
+        <div class="skill-item"><div class="skill-dot"></div><span class="skill-name">Business Strategy</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-number">05</span>
+        <h2 class="section-title">Contact</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="contact-inner">
+        <div class="contact-text">
+          <h3>Let's work<br><em style="font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--accent);">together.</em></h3>
+          <p>I'm actively seeking opportunities where I can apply my unique blend of scientific expertise, research experience, and business acumen. If you think we'd be a good fit, I'd love to connect.</p>
+        </div>
+        <div class="contact-links">
+          <a href="tel:4404296406" class="contact-link">
+            <span class="contact-link-icon">Phone</span>
+            <span class="contact-link-value">440-429-6406</span>
+          </a>
+          <a href="mailto:Adamroan20@gmail.com" class="contact-link">
+            <span class="contact-link-icon">Email</span>
+            <span class="contact-link-value">Adamroan20@gmail.com</span>
+          </a>
+          <a href="https://www.linkedin.com/in/adam-roan00a351113" target="_blank" class="contact-link">
+            <span class="contact-link-icon">LinkedIn</span>
+            <span class="contact-link-value">linkedin.com/in/adam-roan</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-left">© 2025 Adam Roan — All Rights Reserved</div>
+    <div class="footer-right">Built with <a href="https://claude.ai" target="_blank">Claude AI</a> by Anthropic</div>
+  </footer>
+
+  <script>
+    // Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // Timeline scroll reveal
+    const items = document.querySelectorAll('.timeline-item');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 120);
+        }
+      });
+    }, { threshold: 0.15 });
+    items.forEach(item => observer.observe(item));
+  </script>
+</body>
+</html>
